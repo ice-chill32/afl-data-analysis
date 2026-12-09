@@ -1,0 +1,219 @@
+game_number,stage,round,round_number,home_team,away_team,home_score,away_score,winner,margin
+1,Home & Away,Opening Round,0,Sydney,Carlton,132,69,Sydney,63
+2,Home & Away,Opening Round,0,Gold Coast,Geelong,125,69,Gold Coast,56
+3,Home & Away,Opening Round,0,GWS,Hawthorn,122,95,GWS,27
+4,Home & Away,Opening Round,0,Brisbane Lions,Western Bulldogs,106,111,Western Bulldogs,5
+5,Home & Away,Opening Round,0,St Kilda,Collingwood,66,78,Collingwood,12
+6,Home & Away,R1,1,Carlton,Richmond,75,71,Carlton,4
+7,Home & Away,R1,1,Essendon,Hawthorn,83,145,Hawthorn,62
+8,Home & Away,R1,1,Western Bulldogs,GWS,134,53,Western Bulldogs,81
+9,Home & Away,R1,1,Geelong,Fremantle,110,100,Geelong,10
+10,Home & Away,R1,1,Sydney,Brisbane Lions,104,60,Sydney,44
+11,Home & Away,R1,1,Collingwood,Adelaide,79,93,Adelaide,14
+12,Home & Away,R1,1,North Melbourne,Port Adelaide,113,67,North Melbourne,46
+13,Home & Away,R1,1,Melbourne,St Kilda,120,107,Melbourne,13
+14,Home & Away,R1,1,Gold Coast,West Coast,131,72,Gold Coast,59
+15,Home & Away,R2,2,Hawthorn,Sydney,99,82,Hawthorn,17
+16,Home & Away,R2,2,Adelaide,Western Bulldogs,88,94,Western Bulldogs,6
+17,Home & Away,R2,2,Richmond,Gold Coast,60,128,Gold Coast,68
+18,Home & Away,R2,2,GWS,St Kilda,74,78,St Kilda,4
+19,Home & Away,R2,2,Fremantle,Melbourne,118,70,Fremantle,48
+20,Home & Away,R2,2,Port Adelaide,Essendon,133,70,Port Adelaide,63
+21,Home & Away,R2,2,West Coast,North Melbourne,111,94,West Coast,17
+22,Home & Away,R3,3,Geelong,Adelaide,68,60,Geelong,8
+23,Home & Away,R3,3,Collingwood,GWS,87,54,Collingwood,33
+24,Home & Away,R3,3,St Kilda,Brisbane Lions,80,113,Brisbane Lions,33
+25,Home & Away,R3,3,Fremantle,Richmond,103,43,Fremantle,60
+26,Home & Away,R3,3,Essendon,North Melbourne,69,81,North Melbourne,12
+27,Home & Away,R3,3,Port Adelaide,West Coast,90,92,West Coast,2
+28,Home & Away,R3,3,Carlton,Melbourne,77,100,Melbourne,23
+29,Home & Away,R4,4,Brisbane Lions,Collingwood,119,65,Brisbane Lions,54
+30,Home & Away,R4,4,North Melbourne,Carlton,96,86,North Melbourne,10
+31,Home & Away,R4,4,Adelaide,Fremantle,76,78,Fremantle,2
+32,Home & Away,R4,4,Richmond,Port Adelaide,48,90,Port Adelaide,42
+33,Home & Away,R4,4,West Coast,Sydney,35,163,Sydney,128
+34,Home & Away,R4,4,Melbourne,Gold Coast,109,89,Melbourne,20
+35,Home & Away,R4,4,Western Bulldogs,Essendon,99,65,Western Bulldogs,34
+36,Home & Away,R4,4,Hawthorn,Geelong,92,91,Hawthorn,1
+37,Home & Away,R5,5,Adelaide,Carlton,114,86,Adelaide,28
+38,Home & Away,R5,5,Collingwood,Fremantle,39,45,Fremantle,6
+39,Home & Away,R5,5,North Melbourne,Brisbane Lions,66,92,Brisbane Lions,26
+40,Home & Away,R5,5,Essendon,Melbourne,113,68,Essendon,45
+41,Home & Away,R5,5,Sydney,Gold Coast,100,68,Sydney,32
+42,Home & Away,R5,5,Hawthorn,Western Bulldogs,104,64,Hawthorn,40
+43,Home & Away,R5,5,Geelong,West Coast,122,76,Geelong,46
+44,Home & Away,R5,5,GWS,Richmond,131,75,GWS,56
+45,Home & Away,R5,5,Port Adelaide,St Kilda,67,81,St Kilda,14
+46,Home & Away,R6,6,Carlton,Collingwood,83,88,Collingwood,5
+47,Home & Away,R6,6,Geelong,Western Bulldogs,131,56,Geelong,75
+48,Home & Away,R6,6,Sydney,GWS,107,66,Sydney,41
+49,Home & Away,R6,6,Gold Coast,Essendon,119,110,Gold Coast,9
+50,Home & Away,R6,6,Hawthorn,Port Adelaide,89,86,Hawthorn,3
+51,Home & Away,R6,6,Adelaide,St Kilda,103,102,Adelaide,1
+52,Home & Away,R6,6,North Melbourne,Richmond,130,55,North Melbourne,75
+53,Home & Away,R6,6,Melbourne,Brisbane Lions,104,102,Melbourne,2
+54,Home & Away,R6,6,West Coast,Fremantle,41,97,Fremantle,56
+55,Home & Away,R7,7,Western Bulldogs,Sydney,60,126,Sydney,66
+56,Home & Away,R7,7,Richmond,Melbourne,72,126,Melbourne,54
+57,Home & Away,R7,7,Hawthorn,Gold Coast,112,63,Hawthorn,49
+58,Home & Away,R7,7,Essendon,Collingwood,60,137,Collingwood,77
+59,Home & Away,R7,7,Port Adelaide,Geelong,95,65,Port Adelaide,30
+60,Home & Away,R7,7,Fremantle,Carlton,103,89,Fremantle,14
+61,Home & Away,R7,7,St Kilda,West Coast,143,42,St Kilda,101
+62,Home & Away,R7,7,Brisbane Lions,Adelaide,127,75,Brisbane Lions,52
+63,Home & Away,R7,7,GWS,North Melbourne,105,98,GWS,7
+64,Home & Away,R8,8,Collingwood,Hawthorn,93,93,Draw,0
+65,Home & Away,R8,8,Western Bulldogs,Fremantle,102,114,Fremantle,12
+66,Home & Away,R8,8,Adelaide,Port Adelaide,76,75,Adelaide,1
+67,Home & Away,R8,8,Essendon,Brisbane Lions,79,143,Brisbane Lions,64
+68,Home & Away,R8,8,West Coast,Richmond,88,99,Richmond,11
+69,Home & Away,R8,8,Geelong,North Melbourne,135,86,Geelong,49
+70,Home & Away,R8,8,Carlton,St Kilda,69,108,St Kilda,39
+71,Home & Away,R8,8,Sydney,Melbourne,131,114,Sydney,17
+72,Home & Away,R8,8,Gold Coast,GWS,83,63,Gold Coast,20
+73,Home & Away,R9,9,Fremantle,Hawthorn,88,73,Fremantle,15
+74,Home & Away,R9,9,Brisbane Lions,Carlton,100,89,Brisbane Lions,11
+75,Home & Away,R9,9,Port Adelaide,Western Bulldogs,72,74,Western Bulldogs,2
+76,Home & Away,R9,9,North Melbourne,Sydney,97,105,Sydney,8
+77,Home & Away,R9,9,GWS,Essendon,103,89,GWS,14
+78,Home & Away,R9,9,Gold Coast,St Kilda,89,60,Gold Coast,29
+79,Home & Away,R9,9,Geelong,Collingwood,122,68,Geelong,54
+80,Home & Away,R9,9,Melbourne,West Coast,99,67,Melbourne,32
+81,Home & Away,R9,9,Richmond,Adelaide,61,98,Adelaide,37
+82,Home & Away,R10,10,Brisbane Lions,Geelong,76,117,Geelong,41
+83,Home & Away,R10,10,Sydney,Collingwood,81,75,Sydney,6
+84,Home & Away,R10,10,Gold Coast,Port Adelaide,98,73,Gold Coast,25
+85,Home & Away,R10,10,Adelaide,North Melbourne,133,65,Adelaide,68
+86,Home & Away,R10,10,Melbourne,Hawthorn,120,81,Melbourne,39
+87,Home & Away,R10,10,Carlton,Western Bulldogs,74,62,Carlton,12
+88,Home & Away,R10,10,Essendon,Fremantle,61,104,Fremantle,43
+89,Home & Away,R10,10,St Kilda,Richmond,109,73,St Kilda,36
+90,Home & Away,R10,10,West Coast,GWS,88,71,West Coast,17
+91,Home & Away,R11,11,Hawthorn,Adelaide,75,66,Hawthorn,9
+92,Home & Away,R11,11,Richmond,Essendon,74,56,Richmond,18
+93,Home & Away,R11,11,Fremantle,St Kilda,104,74,Fremantle,30
+94,Home & Away,R11,11,North Melbourne,Gold Coast,111,105,North Melbourne,6
+95,Home & Away,R11,11,Geelong,Sydney,107,80,Geelong,27
+96,Home & Away,R11,11,Collingwood,West Coast,92,82,Collingwood,10
+97,Home & Away,R11,11,Port Adelaide,Carlton,58,92,Carlton,34
+98,Home & Away,R11,11,GWS,Brisbane Lions,166,88,GWS,78
+99,Home & Away,R11,11,Western Bulldogs,Melbourne,93,90,Western Bulldogs,3
+100,Home & Away,R12,12,St Kilda,Hawthorn,67,119,Hawthorn,52
+101,Home & Away,R12,12,Carlton,Geelong,88,84,Carlton,4
+102,Home & Away,R12,12,Sydney,Richmond,170,56,Sydney,114
+103,Home & Away,R12,12,Brisbane Lions,Fremantle,78,103,Fremantle,25
+104,Home & Away,R12,12,Western Bulldogs,Collingwood,97,93,Western Bulldogs,4
+105,Home & Away,R12,12,Melbourne,GWS,70,119,GWS,49
+106,Home & Away,R12,12,West Coast,Essendon,85,55,West Coast,30
+107,Home & Away,R13,13,Adelaide,Geelong,75,74,Adelaide,1
+108,Home & Away,R13,13,Hawthorn,Western Bulldogs,71,77,Western Bulldogs,6
+109,Home & Away,R13,13,North Melbourne,Fremantle,31,155,Fremantle,124
+110,Home & Away,R13,13,Gold Coast,Brisbane Lions,75,106,Brisbane Lions,31
+111,Home & Away,R13,13,West Coast,Port Adelaide,71,77,Port Adelaide,6
+112,Home & Away,R13,13,Sydney,St Kilda,104,102,Sydney,2
+113,Home & Away,R13,13,Essendon,Carlton,67,72,Carlton,5
+114,Home & Away,R13,13,Collingwood,Melbourne,75,83,Melbourne,8
+115,Home & Away,R14,14,Western Bulldogs,Adelaide,64,121,Adelaide,57
+116,Home & Away,R14,14,Geelong,Gold Coast,105,60,Geelong,45
+117,Home & Away,R14,14,Melbourne,Essendon,95,50,Melbourne,45
+118,Home & Away,R14,14,North Melbourne,West Coast,74,73,North Melbourne,1
+119,Home & Away,R14,14,Port Adelaide,Sydney,90,93,Sydney,3
+120,Home & Away,R14,14,Richmond,Brisbane Lions,80,115,Brisbane Lions,35
+121,Home & Away,R14,14,St Kilda,GWS,96,88,St Kilda,8
+122,Home & Away,R15,15,Fremantle,Geelong,99,90,Fremantle,9
+123,Home & Away,R15,15,Gold Coast,Hawthorn,97,113,Hawthorn,16
+124,Home & Away,R15,15,Adelaide,Melbourne,79,62,Adelaide,17
+125,Home & Away,R15,15,GWS,Carlton,65,88,Carlton,23
+126,Home & Away,R15,15,Collingwood,Port Adelaide,78,52,Collingwood,26
+127,Home & Away,R15,15,Richmond,North Melbourne,48,73,North Melbourne,25
+128,Home & Away,R15,15,St Kilda,Western Bulldogs,61,83,Western Bulldogs,22
+129,Home & Away,R16,16,Brisbane Lions,Sydney,126,83,Brisbane Lions,43
+130,Home & Away,R16,16,Hawthorn,GWS,96,82,Hawthorn,14
+131,Home & Away,R16,16,Carlton,West Coast,117,64,Carlton,53
+132,Home & Away,R16,16,Collingwood,Richmond,106,72,Collingwood,34
+133,Home & Away,R16,16,Port Adelaide,Adelaide,97,71,Port Adelaide,26
+134,Home & Away,R16,16,North Melbourne,Essendon,79,65,North Melbourne,14
+135,Home & Away,R16,16,Fremantle,Gold Coast,80,29,Fremantle,51
+136,Home & Away,R17,17,Geelong,Brisbane Lions,101,123,Brisbane Lions,22
+137,Home & Away,R17,17,Sydney,Western Bulldogs,90,55,Sydney,35
+138,Home & Away,R17,17,West Coast,Adelaide,74,99,Adelaide,25
+139,Home & Away,R17,17,Hawthorn,Melbourne,90,125,Melbourne,35
+140,Home & Away,R17,17,GWS,Fremantle,109,88,GWS,21
+141,Home & Away,R17,17,Gold Coast,Collingwood,98,104,Collingwood,6
+142,Home & Away,R17,17,Richmond,Carlton,72,74,Carlton,2
+143,Home & Away,R17,17,Essendon,St Kilda,50,117,St Kilda,67
+144,Home & Away,R17,17,Port Adelaide,North Melbourne,73,52,Port Adelaide,21
+145,Home & Away,R18,18,Fremantle,Sydney,111,73,Fremantle,38
+146,Home & Away,R18,18,Collingwood,North Melbourne,89,85,Collingwood,4
+147,Home & Away,R18,18,St Kilda,Port Adelaide,87,73,St Kilda,14
+148,Home & Away,R18,18,GWS,Geelong,86,73,GWS,13
+149,Home & Away,R18,18,Carlton,Hawthorn,39,103,Hawthorn,64
+150,Home & Away,R18,18,Adelaide,Gold Coast,128,49,Adelaide,79
+151,Home & Away,R18,18,Western Bulldogs,West Coast,86,70,Western Bulldogs,16
+152,Home & Away,R18,18,Melbourne,Richmond,111,65,Melbourne,46
+153,Home & Away,R18,18,Brisbane Lions,Essendon,149,59,Brisbane Lions,90
+154,Home & Away,R19,19,Geelong,St Kilda,102,75,Geelong,27
+155,Home & Away,R19,19,Sydney,Adelaide,71,87,Adelaide,16
+156,Home & Away,R19,19,Port Adelaide,Fremantle,75,103,Fremantle,28
+157,Home & Away,R19,19,North Melbourne,Melbourne,76,92,Melbourne,16
+158,Home & Away,R19,19,Collingwood,Carlton,90,69,Collingwood,21
+159,Home & Away,R19,19,West Coast,Brisbane Lions,69,93,Brisbane Lions,24
+160,Home & Away,R19,19,Richmond,Hawthorn,52,122,Hawthorn,70
+161,Home & Away,R19,19,Gold Coast,Western Bulldogs,68,77,Western Bulldogs,9
+162,Home & Away,R19,19,Essendon,GWS,67,64,Essendon,3
+163,Home & Away,R20,20,Adelaide,Collingwood,74,108,Collingwood,34
+164,Home & Away,R20,20,Melbourne,Geelong,97,117,Geelong,20
+165,Home & Away,R20,20,Fremantle,West Coast,112,42,Fremantle,70
+166,Home & Away,R20,20,Carlton,Gold Coast,110,97,Carlton,13
+167,Home & Away,R20,20,Hawthorn,Essendon,132,39,Hawthorn,93
+168,Home & Away,R20,20,GWS,Sydney,88,139,Sydney,51
+169,Home & Away,R20,20,Western Bulldogs,Richmond,105,48,Western Bulldogs,57
+170,Home & Away,R20,20,Brisbane Lions,Port Adelaide,126,67,Brisbane Lions,59
+171,Home & Away,R20,20,North Melbourne,St Kilda,62,93,St Kilda,31
+172,Home & Away,R21,21,Collingwood,Geelong,72,97,Geelong,25
+173,Home & Away,R21,21,Fremantle,Western Bulldogs,78,41,Fremantle,37
+174,Home & Away,R21,21,St Kilda,Sydney,88,107,Sydney,19
+175,Home & Away,R21,21,Hawthorn,North Melbourne,99,83,Hawthorn,16
+176,Home & Away,R21,21,Port Adelaide,GWS,63,75,GWS,12
+177,Home & Away,R21,21,Carlton,Brisbane Lions,154,78,Carlton,76
+178,Home & Away,R21,21,Richmond,West Coast,84,73,Richmond,11
+179,Home & Away,R21,21,Gold Coast,Melbourne,105,114,Melbourne,9
+180,Home & Away,R21,21,Essendon,Adelaide,73,145,Adelaide,72
+181,Home & Away,R22,22,Western Bulldogs,North Melbourne,77,100,North Melbourne,23
+182,Home & Away,R22,22,Brisbane Lions,Hawthorn,125,58,Brisbane Lions,67
+183,Home & Away,R22,22,Melbourne,Fremantle,113,109,Melbourne,4
+184,Home & Away,R22,22,Sydney,Port Adelaide,167,70,Sydney,97
+185,Home & Away,R22,22,Geelong,Essendon,117,50,Geelong,67
+186,Home & Away,R22,22,Adelaide,Richmond,63,54,Adelaide,9
+187,Home & Away,R22,22,GWS,Gold Coast,77,79,Gold Coast,2
+188,Home & Away,R22,22,West Coast,Collingwood,98,117,Collingwood,19
+189,Home & Away,R22,22,St Kilda,Carlton,62,106,Carlton,44
+190,Home & Away,R23,23,Fremantle,Adelaide,112,88,Fremantle,24
+191,Home & Away,R23,23,Richmond,St Kilda,45,94,St Kilda,49
+192,Home & Away,R23,23,North Melbourne,Geelong,110,125,Geelong,15
+193,Home & Away,R23,23,Brisbane Lions,Gold Coast,95,53,Brisbane Lions,42
+194,Home & Away,R23,23,Hawthorn,Collingwood,92,92,Draw,0
+195,Home & Away,R23,23,Port Adelaide,Melbourne,56,132,Melbourne,76
+196,Home & Away,R23,23,GWS,West Coast,111,57,GWS,54
+197,Home & Away,R23,23,Western Bulldogs,Carlton,82,82,Draw,0
+198,Home & Away,R23,23,Essendon,Sydney,76,112,Sydney,36
+199,Home & Away,R24,24,St Kilda,Gold Coast,80,103,Gold Coast,23
+200,Home & Away,R24,24,Collingwood,Brisbane Lions,96,159,Brisbane Lions,63
+201,Home & Away,R24,24,Carlton,Fremantle,119,82,Carlton,37
+202,Home & Away,R24,24,Melbourne,Western Bulldogs,87,108,Western Bulldogs,21
+203,Home & Away,R24,24,Geelong,Richmond,133,76,Geelong,57
+204,Home & Away,R24,24,Adelaide,GWS,157,101,Adelaide,56
+205,Home & Away,R24,24,Essendon,Port Adelaide,95,105,Port Adelaide,10
+206,Home & Away,R24,24,Sydney,North Melbourne,123,70,Sydney,53
+207,Home & Away,R24,24,West Coast,Hawthorn,45,107,Hawthorn,62
+208,Finals,WF,25,Western Bulldogs,Collingwood,96,93,Western Bulldogs,3
+209,Finals,WF,25,Melbourne,Carlton,55,74,Carlton,19
+210,Finals,QF,26,Fremantle,Hawthorn,40,72,Hawthorn,32
+211,Finals,EF,26,Geelong,Carlton,107,74,Geelong,33
+212,Finals,QF,26,Sydney,Brisbane Lions,141,88,Sydney,53
+213,Finals,EF,26,Adelaide,Western Bulldogs,90,68,Adelaide,22
+214,Finals,SF,27,Fremantle,Geelong,120,106,Fremantle,14
+215,Finals,SF,27,Brisbane Lions,Adelaide,144,91,Brisbane Lions,53
+216,Finals,PF,28,Sydney,Fremantle,71,83,Fremantle,12
+217,Finals,PF,28,Hawthorn,Brisbane Lions,122,131,Brisbane Lions,9
+218,Finals,GF,29,Fremantle,Brisbane Lions,89,96,Brisbane Lions,7
