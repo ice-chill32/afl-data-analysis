@@ -29,7 +29,7 @@ Learning Claude Code by analysing AFL data in R and SQL.
 | 1 | The agent loop and tools | Pull a season with `fitzRoy` | 16/20 | [x] |
 | 2 | Prompting well | Rewrite vague prompts and compare results | 19.5/20 | [x] |
 | 3 | Permissions and staying in control (modes, `Esc`, `/rewind`) | Clean the data and undo a change | 17.5/20 | [x] |
-| 4 | `CLAUDE.md` and memory | Write your project rules | | [ ] |
+| 4 | `CLAUDE.md` and memory | Write your project rules | 19/20 | [x] |
 
 ### Intermediate: a reliable workflow
 
