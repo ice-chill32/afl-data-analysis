@@ -11,16 +11,45 @@ Rscript afl_results_2026.R         # results table, then the ladder (prints a gt
 Rscript score_worm_syd_car_v2.R    # Carlton v Sydney score worm, writes score_worm_syd_car_v2.png
 ```
 
+Database scripts (need the local Postgres server running, see "Database" below):
+
+```
+psql -d afl -f db/schema.sql          # (re)create the games table and the team_games and ladder views
+Rscript db/load_games.R               # build 2017-2026 from AFL Tables, check it, replace the contents of games
+Rscript db/load_games.R --dry-run     # same checks, writes nothing
+Rscript db/narrow_margins_by_year.R   # queries games, writes narrow_margins_by_year.png
+```
+
 Scripts install missing packages themselves. Main packages: fitzRoy, dplyr, gt, ggplot2, rvest, png. Style is dplyr with the `%>%` pipe.
 
 ## Structure
 
 - `afl_results_2026.R` is the core. It builds a `results` tibble (one row per game, finals included), then derives the `ladder` from it and prints a `gt` table. It is meant to be sourced or run in RStudio, and it prints all 218 rows when run.
-- `data/afl_results_2026.csv` is a one-off export of `results`. No script writes it, so re-export it by hand if the results logic changes.
+- `data/afl_results_2026.csv` is a one-off export of `results`. No script writes it, so re-export it by hand if the results logic changes. It is 2026 only and is not the source for the database; `db/load_games.R` rebuilds from AFL Tables instead.
 - `score_worm_syd_car_v2.R` is the worked example of a score worm (Carlton v Sydney, Opening Round). It is standalone and does not use `results`. To chart another game, follow its approach and change the match filter, team names and colours. `score_worm_syd_car.R` is an earlier version that scrapes AFL Tables; keep it only for comparison.
+- `db/` holds the Postgres side (2017-2026, finals included):
+  - `db/schema.sql` defines `games` (one row per game; `winner` and `margin` are generated from the scores, primary key `(year, game_number)`), the `team_games` view (one row per team per game) and the `ladder` view (Home & Away only, ranked by premiership points then percentage). Get any season with `SELECT * FROM ladder WHERE year = 2023;`. The ladder is a view on purpose, so a corrected result can never leave it stale. It has no finalist flag, because the number of finalists changed over these seasons.
+  - `db/load_games.R` is the only thing that fills `games`. It replaces the whole table in one transaction after checking team names, duplicate keys and per-season game counts.
+  - `db/narrow_margins_by_year.R` is the worked example of querying `games` and charting the result.
 - `logos/` holds team emblems downloaded from Squiggle on first run. It is gitignored.
 
+## Database
+
+The database is a private Postgres 15 server just for this project, with its data in `~/afl-pgdata` (not in the repo). It listens on `localhost:5433`, user is the Mac username (`nick`), and there is no password (trust authentication, local only). The older EDB server on port 5432 needs a password nobody has; ignore it.
+
+```
+PGBIN=/Library/PostgreSQL/15/bin
+$PGBIN/pg_ctl -D ~/afl-pgdata -l ~/afl-pgdata/server.log -o "-p 5433 -c listen_addresses=localhost" start
+$PGBIN/pg_ctl -D ~/afl-pgdata stop
+$PGBIN/psql -h localhost -p 5433 -d afl
+```
+
+The server does not survive a reboot, so start it again with the first command. If a script fails to connect, check `pg_isready -h localhost -p 5433` first. Scripts take host, port, user and database from `PGHOST`, `PGPORT`, `PGUSER` and `PGDATABASE`, defaulting to `localhost`, `5433`, the Mac user and `afl`. Never put a password in a script or in git. In pgAdmin, register a server with host `localhost`, port `5433`, user `nick` and a blank password.
+
 ## Data gotchas
+
+- The 2017-2026 loader numbers rounds as the AFL does, but the Opening Round (round 0) existed only in 2024, 2025 and 2026. AFL Tables calls it "R1", so `db/load_games.R` shifts home-and-away round numbers down by one for those years only. Finals continue from the last home-and-away round (2026's Wildcard Finals = 25). For 2025, AFL Tables lists 4 games in that first round but the AFL feed lists 2 in round 0; ladders match anyway, but early-2025 `round_number` values are unchecked.
+- `fetch_ladder_afl()` rounds percentage to one decimal, so compare ladders with a tolerance of about 0.05 rather than exact equality.
 
 - `fetch_results_afltables()` calls Opening Round "R1" and gives Wildcard Finals no round number. `afl_results_2026.R` renumbers to the AFL's scheme: Opening Round = 0, R1 to R24, Wildcard Finals = 25, then finals rounds 26 to 29. Use these numbers when someone says "Round N".
 - AFL Tables writes `Footscray`; the script recodes it to `Western Bulldogs` (the AFL feed uses `Western Bulldogs`, `Sydney Swans`, `GWS GIANTS` and so on).
