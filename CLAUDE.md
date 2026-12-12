@@ -31,6 +31,8 @@ Scripts install missing packages themselves. Main packages: fitzRoy, dplyr, gt, 
   - `db/schema.sql` defines `games` (one row per game; `winner` and `margin` are generated from the scores, primary key `(year, game_number)`), the `team_games` view (one row per team per game) and the `ladder` view (Home & Away only, ranked by premiership points then percentage). Get any season with `SELECT * FROM ladder WHERE year = 2023;`. The ladder is a view on purpose, so a corrected result can never leave it stale. It has no finalist flag, because the number of finalists changed over these seasons.
   - `db/load_games.R` is the only thing that fills `games`. It replaces the whole table in one transaction after checking team names, duplicate keys and per-season game counts.
   - `db/narrow_margins_by_year.R` is the worked example of querying `games` and charting the result.
+  - `db/ladder_queries.sql` holds example ladder queries (plain SELECTs, run with `psql -f`): the 2023 top 8, one team across seasons, and a ladder over a round range built from `team_games` rather than the `ladder` view. Use `round_number BETWEEN a AND b` for the range, with Opening Round = 0. The 2023 ladder is not yet reconciled against `fetch_ladder_afl()` (Module 7).
+  - `db/NOTES.md` is a handoff note for the current stretch of work, not a standing rule. It is only read when asked.
 - `logos/` holds team emblems downloaded from Squiggle on first run. It is gitignored.
 
 ## Database
