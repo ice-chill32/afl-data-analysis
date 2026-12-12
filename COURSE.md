@@ -35,7 +35,7 @@ Learning Claude Code by analysing AFL data in R and SQL.
 
 | # | Module | AFL task | Score | Done |
 |---|---|---|---|---|
-| 5 | Plan mode | Design a SQLite database | | [ ] |
+| 5 | Plan mode | Design a Postgres database | 15/20 | [x] |
 | 6 | Managing context (`/context`, `/clear`, `/compact`) | Build ladder queries across sessions | | [ ] |
 | 7 | Verifying and debugging | Reconcile your ladder with the official one | | [ ] |
 | 8 | Git and GitHub | Branch, commit and open a pull request | | [ ] |
