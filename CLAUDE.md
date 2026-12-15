@@ -52,6 +52,7 @@ The server does not survive a reboot, so start it again with the first command. 
 ## Data gotchas
 
 - The 2017-2026 loader numbers rounds as the AFL does, but the Opening Round (round 0) existed only in 2024, 2025 and 2026. AFL Tables calls it "R1", so `db/load_games.R` shifts home-and-away round numbers down by one for those years only. Finals continue from the last home-and-away round (2026's Wildcard Finals = 25). For 2025, AFL Tables lists 4 games in that first round but the AFL feed lists 2 in round 0; ladders match anyway, but early-2025 `round_number` values are unchecked.
+- `round_number` in `games` is the scheduled round, not when the game was played. The 2025 Opening Round game Gold Coast v Essendon (game_number 207, round 0) was postponed by a cyclone warning and played at the end of the year, so a mid-season ladder built from `round_number` must exclude it. `db/reconcile_ladders.R` does this in its mid-season check.
 - `fetch_ladder_afl()` rounds percentage to one decimal, so compare ladders with a tolerance of about 0.05 rather than exact equality.
 
 - `fetch_results_afltables()` calls Opening Round "R1" and gives Wildcard Finals no round number. `afl_results_2026.R` renumbers to the AFL's scheme: Opening Round = 0, R1 to R24, Wildcard Finals = 25, then finals rounds 26 to 29. Use these numbers when someone says "Round N".
