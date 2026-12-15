@@ -164,3 +164,78 @@ if (nrow(bad) > 0) {
 # A join that quietly drops rows must fail loudly, not look like a pass.
 stopifnot("join dropped rows" = nrow(joined) == nrow(sql_ladder),
           "AFL ladder has extra rows" = nrow(afl_ladder) == nrow(sql_ladder))
+
+# 6. Mid-season check: one season, at a given round -------------------------------
+# The sections above only check final ladders. This checks the ladder after
+# round `mid_round` of `mid_season`, counting every Home & Away game from the
+# Opening Round (round 0) up to and including that round. It tests the
+# round_number values in games, which the final-ladder check can't see.
+mid_season <- 2025L
+mid_round  <- 10L
+# Known exception: the 2025 Opening Round game Gold Coast v Essendon (game_number
+# 207, round 0 in games) was cancelled by a cyclone warning and played at the end
+# of the year. games keeps its scheduled round, so it must be left out of a
+# mid-season ladder. The final-ladder check above is unaffected.
+postponed_game <- 207L
+
+con <- dbConnect(
+  RPostgres::Postgres(),
+  host = Sys.getenv("PGHOST", "localhost"),
+  port = as.integer(Sys.getenv("PGPORT", "5433")),
+  user = Sys.getenv("PGUSER", Sys.info()[["user"]]),
+  dbname = Sys.getenv("PGDATABASE", "afl")
+)
+mid_sql <- dbGetQuery(con, "
+  SELECT (RANK() OVER (ORDER BY SUM(premiership_points) DESC,
+                                SUM(points_for)::numeric / SUM(points_against) DESC))::integer AS rank,
+         team,
+         COUNT(*)::integer                               AS played,
+         (COUNT(*) FILTER (WHERE result = 'W'))::integer AS wins,
+         (COUNT(*) FILTER (WHERE result = 'D'))::integer AS draws,
+         (COUNT(*) FILTER (WHERE result = 'L'))::integer AS losses,
+         SUM(premiership_points)::integer                AS premiership_points,
+         ROUND(100.0 * SUM(points_for) / SUM(points_against), 2)::float8 AS percentage
+  FROM team_games
+  WHERE year = $1 AND stage = 'Home & Away' AND round_number BETWEEN 0 AND $2
+    AND game_number <> $3
+  GROUP BY team
+  ORDER BY rank
+", params = list(mid_season, mid_round, postponed_game))
+dbDisconnect(con)
+
+mid_afl <- fetch_ladder_afl(mid_season, round_number = mid_round) %>%
+  transmute(
+    team               = team.name,
+    rank               = as.integer(position),
+    played             = as.integer(thisSeasonRecord.winLossRecord.played),
+    wins               = as.integer(thisSeasonRecord.winLossRecord.wins),
+    draws              = as.integer(thisSeasonRecord.winLossRecord.draws),
+    losses             = as.integer(thisSeasonRecord.winLossRecord.losses),
+    premiership_points = as.integer(thisSeasonRecord.aggregatePoints),
+    percentage         = thisSeasonRecord.percentage
+  )
+stopifnot("AFL team missing from name_map" = all(mid_afl$team %in% name_map$afl_team),
+          "SQL team missing from name_map" = all(mid_sql$team %in% name_map$sql_team))
+mid_afl <- mid_afl %>%
+  inner_join(name_map, by = c("team" = "afl_team")) %>%
+  select(team = sql_team, rank, played, wins, draws, losses, premiership_points, percentage)
+
+mid_joined <- inner_join(mid_sql, mid_afl, by = "team", suffix = c("_sql", "_afl")) %>%
+  mutate(rank_diff = rank_sql - rank_afl, played_diff = played_sql - played_afl,
+         wins_diff = wins_sql - wins_afl, draws_diff = draws_sql - draws_afl,
+         losses_diff = losses_sql - losses_afl,
+         pts_diff = premiership_points_sql - premiership_points_afl,
+         pct_diff = round(percentage_sql - percentage_afl, 3),
+         match = rank_diff == 0 & played_diff == 0 & wins_diff == 0 &
+                 draws_diff == 0 & losses_diff == 0 & pts_diff == 0 &
+                 abs(pct_diff) <= pct_tolerance + 1e-9)
+
+cat(sprintf("\n== Mid-season check: %d, Opening Round to round %d (diff = SQL - AFL) ==\n",
+            mid_season, mid_round))
+print(mid_joined %>% select(team, rank_sql, rank_afl, played_sql, played_afl,
+                            pts_sql = premiership_points_sql, pts_afl = premiership_points_afl,
+                            pct_sql = percentage_sql, pct_afl = percentage_afl, pct_diff, match))
+cat(sprintf("\nMid-season teams compared: %d. Mismatches: %d.\n",
+            nrow(mid_joined), sum(!mid_joined$match)))
+stopifnot("mid-season join dropped rows" = nrow(mid_joined) == nrow(mid_sql),
+          "mid-season AFL ladder has extra rows" = nrow(mid_afl) == nrow(mid_sql))
