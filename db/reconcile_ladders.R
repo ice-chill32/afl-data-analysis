@@ -173,9 +173,9 @@ stopifnot("join dropped rows" = nrow(joined) == nrow(sql_ladder),
 mid_season <- 2025L
 mid_round  <- 10L
 # Known exception: the 2025 Opening Round game Gold Coast v Essendon (game_number
-# 207, round 0 in games) was cancelled by a cyclone warning and played at the end
-# of the year. games keeps its scheduled round, so it must be left out of a
-# mid-season ladder. The final-ladder check above is unaffected.
+# 207, round 0 in games) was postponed (a cyclone, per the user) and played on
+# 27 Aug 2025 in Round 24. games keeps its scheduled round, so it must be left out
+# of a mid-season ladder at round 10. The final-ladder check above is unaffected.
 postponed_game <- 207L
 
 con <- dbConnect(
