@@ -44,7 +44,7 @@ Learning Claude Code by analysing AFL data in R and SQL.
 
 | # | Module | AFL task | Score | Done |
 |---|---|---|---|---|
-| 9 | Skills and slash commands | A `/round-report` command | | [ ] |
+| 9 | Skills and slash commands | A `/round-report` command | 17.75/20 | [x] |
 | 10 | Settings and hooks | Run data checks automatically after edits | | [ ] |
 | 11 | Subagents | Analyse several teams in parallel | | [ ] |
 | 12 | MCP servers | Connect an external tool or database | | [ ] |
