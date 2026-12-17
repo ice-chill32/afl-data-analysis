@@ -34,23 +34,21 @@ con <- dbConnect(
   dbname = Sys.getenv("PGDATABASE", "afl")
 )
 
+#    Reads the `ladder` view itself (not a copy of its SQL), so a broken view
+#    definition in db/schema.sql is caught here.
 sql_ladder <- dbGetQuery(con, "
   SELECT year::integer AS year,
-         (RANK() OVER (PARTITION BY year
-                       ORDER BY SUM(premiership_points) DESC,
-                                SUM(points_for)::numeric / SUM(points_against) DESC))::integer AS rank,
+         rank::integer AS rank,
          team,
-         COUNT(*)::integer                               AS played,
-         (COUNT(*) FILTER (WHERE result = 'W'))::integer AS wins,
-         (COUNT(*) FILTER (WHERE result = 'D'))::integer AS draws,
-         (COUNT(*) FILTER (WHERE result = 'L'))::integer AS losses,
-         SUM(points_for)::integer                        AS points_for,
-         SUM(points_against)::integer                    AS points_against,
-         ROUND(100.0 * SUM(points_for) / SUM(points_against), 2)::float8 AS percentage,
-         SUM(premiership_points)::integer                AS premiership_points
-  FROM team_games
-  WHERE stage = 'Home & Away'
-  GROUP BY year, team
+         played::integer          AS played,
+         wins::integer            AS wins,
+         draws::integer           AS draws,
+         losses::integer          AS losses,
+         points_for::integer      AS points_for,
+         points_against::integer  AS points_against,
+         percentage::float8       AS percentage,
+         premiership_points::integer AS premiership_points
+  FROM ladder
   ORDER BY year, rank
 ")
 
@@ -239,3 +237,11 @@ cat(sprintf("\nMid-season teams compared: %d. Mismatches: %d.\n",
             nrow(mid_joined), sum(!mid_joined$match)))
 stopifnot("mid-season join dropped rows" = nrow(mid_joined) == nrow(mid_sql),
           "mid-season AFL ladder has extra rows" = nrow(mid_afl) == nrow(mid_sql))
+
+# 7. Exit status ---------------------------------------------------------------------
+# Exit 1 if anything mismatched, so a hook or CI job can tell a pass from a fail.
+if (nrow(bad) > 0 || any(!mid_joined$match)) {
+  cat("\nRECONCILIATION FAILED: the ladder view does not match the AFL feed.\n")
+  quit(status = 1)
+}
+cat("\nReconciliation passed.\n")
